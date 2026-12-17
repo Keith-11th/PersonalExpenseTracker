@@ -1,5 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import { LayoutDashboard, ListOrdered, LogOut, PiggyBank, Tags } from 'lucide-react';
+import {
+  LayoutDashboard,
+  ListOrdered,
+  LogOut,
+  PiggyBank,
+  Tags,
+  TrendingUp,
+} from 'lucide-react';
 import { api } from './api';
 import { getCurrentMonth } from './utils/format';
 import AuthPage from './components/AuthPage';
@@ -55,51 +62,63 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <header className="topbar">
-        <div className="brand">
-          <span className="brand-dot" />
-          Personal Expense Tracker
+      <aside className="sidebar">
+        <div className="sidebar-top">
+          <div className="brand">
+            <span className="brand-icon">
+              <TrendingUp size={18} />
+            </span>
+            <span>Expense Tracker</span>
+          </div>
+
+          <nav className="nav-links">
+            <button
+              className={`nav-btn ${activeTab === 'dashboard' ? 'active' : ''}`}
+              onClick={() => setActiveTab('dashboard')}
+            >
+              <LayoutDashboard size={18} />
+              Dashboard
+            </button>
+            <button
+              className={`nav-btn ${activeTab === 'transactions' ? 'active' : ''}`}
+              onClick={() => setActiveTab('transactions')}
+            >
+              <ListOrdered size={18} />
+              Transactions
+            </button>
+            <button
+              className={`nav-btn ${activeTab === 'budgets' ? 'active' : ''}`}
+              onClick={() => setActiveTab('budgets')}
+            >
+              <PiggyBank size={18} />
+              Budgets
+            </button>
+            <button
+              className={`nav-btn ${activeTab === 'categories' ? 'active' : ''}`}
+              onClick={() => setActiveTab('categories')}
+            >
+              <Tags size={18} />
+              Categories
+            </button>
+          </nav>
         </div>
 
-        <nav className="nav-links">
-          <button
-            className={`nav-btn ${activeTab === 'dashboard' ? 'active' : ''}`}
-            onClick={() => setActiveTab('dashboard')}
-          >
-            <LayoutDashboard size={16} />
-            Dashboard
-          </button>
-          <button
-            className={`nav-btn ${activeTab === 'transactions' ? 'active' : ''}`}
-            onClick={() => setActiveTab('transactions')}
-          >
-            <ListOrdered size={16} />
-            Transactions
-          </button>
-          <button
-            className={`nav-btn ${activeTab === 'budgets' ? 'active' : ''}`}
-            onClick={() => setActiveTab('budgets')}
-          >
-            <PiggyBank size={16} />
-            Budgets
-          </button>
-          <button
-            className={`nav-btn ${activeTab === 'categories' ? 'active' : ''}`}
-            onClick={() => setActiveTab('categories')}
-          >
-            <Tags size={16} />
-            Categories
-          </button>
-        </nav>
-
-        <div className="user-area">
-          <span>Hi, {user.name}</span>
+        <div className="sidebar-footer">
+          <div className="sidebar-user">
+            <div className="sidebar-avatar">
+              {user.name?.charAt(0).toUpperCase() || 'U'}
+            </div>
+            <div className="sidebar-user-info">
+              <strong>{user.name}</strong>
+              <span>{user.email}</span>
+            </div>
+          </div>
           <button className="logout-btn" onClick={handleLogout}>
-            <LogOut size={15} />
+            <LogOut size={16} />
             Logout
           </button>
         </div>
-      </header>
+      </aside>
 
       <main className="main-content">
         {activeTab === 'dashboard' && (

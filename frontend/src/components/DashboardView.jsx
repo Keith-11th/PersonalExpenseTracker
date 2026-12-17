@@ -71,7 +71,7 @@ export default function DashboardView({
 
         <div className="stat-card income">
           <div className="stat-label">Total Income</div>
-          <div className="stat-value" style={{ color: '#2563eb' }}>
+          <div className="stat-value" style={{ color: '#65a30d' }}>
             {formatUGX(summary?.totalIncome)}
           </div>
           <div className="stat-sub">Money received this month</div>
@@ -91,10 +91,10 @@ export default function DashboardView({
           <span>6-Month Income vs. Expenses</span>
           <div className="chart-legend">
             <span>
-              <i style={{ background: '#3b82f6' }} /> Income
+              <i style={{ background: '#84cc16' }} /> Income
             </span>
             <span>
-              <i style={{ background: '#ef4444' }} /> Expenses
+              <i style={{ background: '#dc2626' }} /> Expenses
             </span>
           </div>
         </div>
